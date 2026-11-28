@@ -1,57 +1,185 @@
-# My GPT — Built from Scratch
+# My GPT — Built From Scratch
 
-> Assembled from the NeetCode ML course on [NeetCode.io](https://neetcode.io)
-> Built by **Abbas Hussain** on October 1, 2026
+<p align="center">
+  <strong>No framework magic. No copy-paste model. Every layer written by hand — from gradient descent to a working GPT.</strong>
+</p>
 
-Every file in this project is code I wrote and submitted while completing the NeetCode ML course.
-The problems progressively build from gradient descent fundamentals all the way to a working GPT.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-2.0-orange" alt="PyTorch">
+  <img src="https://img.shields.io/badge/Transformer-From_Scratch-green" alt="Transformer">
+  <img src="https://img.shields.io/badge/Course-NeetCode_ML-purple" alt="NeetCode">
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License">
+</p>
+
+---
+
+## What Is This?
+
+This is not a wrapper around an API. This is a GPT built from the ground up.
+
+Every file in this repo is code I wrote and submitted while completing the **NeetCode ML Course** — starting from a single neuron, then backprop, then MLP, then attention, then a full Transformer, then a GPT that generates text.
+
+If you want to understand how LLMs actually work — this repo shows it, line by line.
+
+## What It Builds
+
+| Stage | What You Learn | Files |
+|-------|---------------|-------|
+| **1. Foundations** | Neuron, Backprop, MLP, Activations, Loss, Training Loop | `foundations/` |
+| **2. Data Pipeline** | BPE Tokenizer, Vocab, Dataset, NLP Preprocessing | `data/` |
+| **3. Model** | Attention, Multi-Head Attention, Transformer, GPT, Normalization, KV-Cache | `model/` |
+| **4. Training** | Training loop, Shakespeare training | `train.py`, `train_shakespeare.py` |
+| **5. Generation** | Text generation with KV-Cache | `generate.py` |
 
 ## Project Structure
 
 ```
-model/          Attention, Transformer, GPT architecture
-  attention.py             Self-attention head
-  multi_head_attention.py  Multi-headed attention
-  transformer.py           Transformer block
-  gpt.py                   GPT model
-  normalization.py         Layer normalization
-  batch_normalization.py   Batch normalization
-  rms_normalization.py     RMS normalization
-  embeddings.py            Word embeddings
-  positional_encoding.py   Positional encoding
-  kv_cache.py              KV-Cache for fast inference
-  grouped_query_attention.py  Grouped query attention
-
-data/           Data pipeline
-  tokenizer.py                BPE tokenizer
-  vocab.py                    Character-level vocabulary
-  loader.py                   Batched training data loader
-  dataset.py                  GPT dataset preparation
-  nlp_preprocessing.py        NLP preprocessing
-  tokenizer_utils.py          Tokenization edge cases
-
-train.py        GPT training loop
-generate.py     Text generation
-
-foundations/    Neural network primitives built from scratch
-  neuron.py, backprop.py, mlp.py, activations.py, loss.py,
-  training_loop.py, dead_relu_detector.py, ...
+neetcode-gpt/
+├── foundations/          # Neural nets from scratch
+│   ├── neuron.py         # Single neuron
+│   ├── backprop.py       # Backpropagation by hand
+│   ├── mlp.py            # Multi-layer perceptron
+│   ├── activations.py    # ReLU, Sigmoid, GELU
+│   ├── loss.py           # Cross-entropy, MSE
+│   ├── training_loop.py  # SGD, Adam
+│   └── dead_relu_detector.py
+│
+├── data/                 # Data pipeline
+│   ├── tokenizer.py      # BPE tokenizer
+│   ├── vocab.py          # Character-level vocab
+│   ├── loader.py         # Batched data loader
+│   ├── dataset.py        # GPT dataset prep
+│   └── nlp_preprocessing.py
+│
+├── model/                # Transformer + GPT
+│   ├── attention.py              # Self-attention head
+│   ├── multi_head_attention.py  # Multi-head attention
+│   ├── grouped_query_attention.py # GQA
+│   ├── transformer.py            # Transformer block
+│   ├── gpt.py                    # Full GPT model
+│   ├── embeddings.py             # Word embeddings
+│   ├── positional_encoding.py    # Positional encoding
+│   ├── normalization.py          # LayerNorm
+│   ├── rms_normalization.py      # RMSNorm
+│   ├── batch_normalization.py    # BatchNorm
+│   └── kv_cache.py               # KV-Cache for fast inference
+│
+├── train.py              # GPT training loop
+├── train_shakespeare.py  # Train on Shakespeare
+├── generate.py           # Text generation
+└── requirements.txt
 ```
+
+## Key Concepts Implemented
+
+### Attention — From Scratch
+- **Self-Attention Head** — Query, Key, Value, Scaled Dot-Product
+- **Multi-Head Attention** — Multiple heads, concat, projection
+- **Grouped Query Attention (GQA)** — Fewer KV heads, faster inference
+- **KV-Cache** — Cache Keys + Values during generation, no recompute
+
+### Normalization — All Three
+- **LayerNorm** — Normalize across features
+- **RMSNorm** — Faster, no mean subtraction — used in Llama
+- **BatchNorm** — Normalize across batch
+
+### Embeddings + Position
+- **Word Embeddings** — Token → Vector
+- **Positional Encoding** — Where is this token in the sequence?
+
+### Training
+- **Gradient Descent** — From first principles
+- **Backprop** — Hand-written, not autograd magic
+- **Cross-Entropy Loss** — For next-token prediction
+- **BPE Tokenizer** — Subword tokenization
 
 ## Quick Start
 
+### Prerequisites
+- Python 3.11+
+- pip
+
+### 1. Clone
+```bash
+git clone https://github.com/AbbasFullstack/neetcode-gpt.git
+cd neetcode-gpt
+```
+
+### 2. Install
 ```bash
 pip install -r requirements.txt
+```
+
+### 3. Train
+```bash
 python train.py
+# or
+python train_shakespeare.py
+```
+
+### 4. Generate
+```bash
 python generate.py
 ```
 
+You will get text generated by a model you built yourself.
+
+## Example
+
+```bash
+$ python generate.py
+> Prompt: To be, or not to
+> Output: To be, or not to be, that is the question...
+```
+
+## Why This Matters for AI Engineering
+
+Most AI engineers only call APIs. They never see inside the model.
+
+This repo proves the opposite:
+
+- I know **why** attention works, not just **how** to call it
+- I know **why** KV-Cache makes generation fast
+- I know **why** RMSNorm is used in modern LLMs like Llama
+- I know **how** tokenization affects quality
+- I know **how** training loops actually update weights
+
+That is the difference between using AI and building AI.
+
 ## Course
 
-This project was built by completing the [NeetCode ML Course](https://neetcode.io/practice?tab=coreSkills&topic=Machine+Learning):
-- Math Foundations (gradient descent, activations, loss functions)
-- Neural Networks from scratch (neuron, backprop, MLP)
-- PyTorch fundamentals
-- NLP pipeline (embeddings, tokenization, attention)
-- Transformer architecture
-- GPT model + text generation
+Built by completing the **NeetCode ML Course** — https://neetcode.io
+
+- Math Foundations — Gradient descent, activations, loss
+- Neural Networks From Scratch — Neuron, backprop, MLP
+- PyTorch Fundamentals
+- NLP Pipeline — Embeddings, tokenization, attention
+- Transformer Architecture
+- GPT Model + Text Generation
+
+## What I Would Do Next
+
+- [ ] Train on a larger dataset — TinyStories / WikiText
+- [ ] Add Rotary Positional Embeddings (RoPE)
+- [ ] Add evaluation — Perplexity, loss curves, generation quality
+- [ ] Add checkpointing + resume training
+- [ ] Compare KV-Cache vs No Cache — Latency benchmark
+
+## Who Built This
+
+**Abbas Hussain** — Full Stack AI Engineer
+
+Building AI from first principles — not just calling APIs.
+
+- GitHub: https://github.com/AbbasFullstack
+- Portfolio: https://abbas-portfolio-beta.vercel.app
+- LinkedIn: https://linkedin.com/in/abbas-hussain-56a61338b
+
+## License
+
+MIT License — Free for personal and commercial use.
+
+---
+
+*If you can build a GPT from scratch, you can debug any LLM.*
